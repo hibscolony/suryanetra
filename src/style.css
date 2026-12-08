@@ -661,6 +661,7 @@ li {
   margin: 15px 0;
 }
 .mobileBrand,
+.statusShort,
 .mobileNav,
 .printonly {
   display: none;
@@ -761,8 +762,31 @@ a.button:hover {
     border-radius: 6px;
   }
   header .ready {
-    font-size: .73rem;
-    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #f1f4f7;
+    color: #455d70;
+    font-size: .75rem;
+    font-weight: 650;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  header .ready[data-ready="true"] {
+    color: #205f4c;
+    background: #e6f4ed;
+  }
+  header .ready::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  header .statusFull, header .ready svg {
+    display: none;
+  }
+  header .statusShort {
+    display: inline;
   }
 }
 @media (max-width: 600px) {

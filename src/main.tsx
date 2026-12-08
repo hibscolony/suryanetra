@@ -42,6 +42,12 @@ const nav = [
 const link = (p: string) => (location.hash = "/" + p);
 const route = () => location.hash.replace(/^#\/?/, "") || "beranda";
 export const media = (f: string) => import.meta.env.BASE_URL + "media/" + f;
+const shortStatus: Record<string, string> = {
+  "Menyiapkan akses luring": "Menyiapkan luring",
+  "Siap digunakan luring": "Siap luring",
+  "Unduhan luring gagal": "Unduhan gagal",
+  "Akses luring belum siap": "Luring belum siap",
+};
 function App() {
   const [path, setPath] = useState(route),
     [records, setRecords] = useState<Inspection[]>([]),
@@ -147,9 +153,10 @@ function App() {
             <PanelTop size={17} /> Ruang kerja <ChevronRight size={14} />{" "}
             <b>{page === "hasil" ? "Hasil pemeriksaan" : section.name}</b>
           </span>
-          <span className="ready">
+          <span className="ready" data-ready={offline === "Siap digunakan luring"} role="status" aria-label={offline} title={offline}>
             <HardDrive size={15} />
-            {offline}
+            <span className="statusFull">{offline}</span>
+            <span className="statusShort">{shortStatus[offline] ?? offline}</span>
           </span>
         </header>
         <main>
