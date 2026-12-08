@@ -28,6 +28,20 @@ try {
     page.getByText("Diagnosis Awal Tersedia", { exact: true }),
   ).toBeVisible({ timeout: 90000 });
   await expect(page.getByAltText("Sorotan perhatian model")).toBeVisible();
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    for (const image of await page.locator(".images figure img").all()) {
+      const fits = await image.evaluate((img) => {
+        const frame = img.closest("figure").firstElementChild.getBoundingClientRect();
+        const bounds = img.getBoundingClientRect();
+        return bounds.width > 0 && bounds.height > 0 &&
+          bounds.left >= frame.left && bounds.top >= frame.top &&
+          bounds.right <= frame.right && bounds.bottom <= frame.bottom;
+      });
+      expect(fits, "Citra harus berada di dalam bingkai pada lebar " + width).toBe(true);
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 950 });
   await page.locator("input[type=range]").fill("35");
   await page.getByRole("checkbox").first().check();
   await page.getByRole("button", { name: "Konfirmasi Hasil" }).click();

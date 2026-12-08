@@ -607,23 +607,27 @@ li {
 }
 .images figure > div {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  padding: 8px;
   background: #152534;
   height: 210px;
   border-radius: 6px;
 }
 .images figure > div > img {
-  max-width: 100%;
-  height: 90%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 .aligned {
   position: relative;
   width: min(100%, 310px);
-  aspect-ratio: 160/96;
+  height: 100%;
 }
 .aligned img {
   width: 100%;
+  height: 100%;
+  object-fit: contain;
   position: absolute;
   inset: 0;
 }
