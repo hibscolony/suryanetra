@@ -139,6 +139,10 @@ function App() {
       </aside>
       <div className="workspace">
         <header>
+          <a className="mobileBrand" href="#/beranda" aria-label="SURYANETRA · Beranda">
+            <img src={import.meta.env.BASE_URL + "icon-192.png"} alt="" />
+            SURYANETRA
+          </a>
           <span className="crumb">
             <PanelTop size={17} /> Ruang kerja <ChevronRight size={14} />{" "}
             <b>{page === "hasil" ? "Hasil pemeriksaan" : section.name}</b>
@@ -324,7 +328,7 @@ function App() {
           )}
         </main>
       </div>
-      <div className="mobileNav">
+      <nav className="mobileNav" aria-label="Menu utama">
         {nav.map((n) => (
           <a
             key={n.id}
@@ -335,7 +339,7 @@ function App() {
             {n.short}
           </a>
         ))}
-      </div>
+      </nav>
     </div>
   );
 }

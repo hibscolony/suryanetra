@@ -125,7 +125,7 @@ aside {
   color: #a4bacf;
   margin: 47px 14px 13px;
 }
-nav a {
+aside nav a {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -136,15 +136,15 @@ nav a {
   font-weight: 550;
   margin: 4px 0;
 }
-nav a:hover {
+aside nav a:hover {
   background: #193952;
 }
-nav a[aria-current] {
+aside nav a[aria-current] {
   background: #214967;
   color: white;
   box-shadow: inset 3px 0 #fbbf24;
 }
-nav a[aria-current] svg {
+aside nav a[aria-current] svg {
   color: #ffd15b;
 }
 .sidefoot {
@@ -660,6 +660,7 @@ li {
   flex-wrap: wrap;
   margin: 15px 0;
 }
+.mobileBrand,
 .mobileNav,
 .printonly {
   display: none;
@@ -707,21 +708,25 @@ a.button:hover {
     right: 0;
     background: white;
     border-top: 1px solid #d5e1ea;
-    display: flex;
-    justify-content: space-around;
-    padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 3px 4px calc(3px + env(safe-area-inset-bottom));
     z-index: 3;
   }
   .mobileNav a {
     font-size: 0.72rem;
     display: grid;
     justify-items: center;
-    gap: 3px;
+    align-content: center;
+    gap: 2px;
+    min-height: 44px;
     padding: 4px;
     color: #556e80;
   }
   .mobileNav a[aria-current] {
     color: #215f93;
+    background: #edf4fa;
+    border-radius: 6px;
   }
   .mobileNav a[aria-current] svg {
     stroke-width: 2.7;
@@ -733,7 +738,31 @@ a.button:hover {
     font-size: 0.75rem;
   }
   header {
-    height: 50px;
+    height: auto;
+    min-height: 50px;
+    padding: 8px 16px;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+  }
+  header .crumb {
+    display: none;
+  }
+  .mobileBrand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #102b46;
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .025em;
+  }
+  .mobileBrand img {
+    width: 28px;
+    border-radius: 6px;
+  }
+  header .ready {
+    font-size: .73rem;
+    gap: 5px;
   }
 }
 @media (max-width: 600px) {
@@ -755,10 +784,16 @@ a.button:hover {
     width: 100%;
   }
   .herocopy {
-    padding: 22px 17px;
+    padding: 17px;
+  }
+  .herocopy h2 {
+    font-size: clamp(1.3rem, 5.7vw, 1.85rem);
+    line-height: 1.2;
   }
   .herocopy p {
     font-size: 0.86rem;
+    margin: 9px 0 13px;
+    line-height: 1.5;
   }
   .lower,
   .lower.equal,
@@ -775,10 +810,17 @@ a.button:hover {
   }
   .stat:first-child {
     grid-column: 1/-1;
+    display: flex;
+    gap: 9px;
   }
   .stat:first-child span {
-    grid-column: 1;
-    grid-row: 2;
+    flex: 1;
+  }
+  .stat:first-child strong {
+    order: 1;
+  }
+  .stat {
+    gap: 4px;
   }
   .box {
     padding: 16px;
@@ -799,10 +841,29 @@ a.button:hover {
     font-size: 1.08rem;
   }
   .titleline .eyebrow {
-    font-size: 0.62rem;
+    display: none;
+  }
+  .titleline {
+    margin-bottom: 13px;
+  }
+  .hero + .sectionhead {
+    margin: 18px 0 9px;
   }
   .images figure > div {
     height: 165px;
+  }
+}
+@media (max-width: 359px) {
+  header {
+    padding-inline: 10px;
+    column-gap: 5px;
+  }
+  .mobileBrand {
+    font-size: .8rem;
+    gap: 4px;
+  }
+  .mobileBrand img {
+    width: 23px;
   }
 }
 @media print {
