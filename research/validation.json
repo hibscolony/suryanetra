@@ -1,0 +1,14 @@
+{
+  "checkpoint_loaded_strict": true,
+  "parameter_count": 4022920,
+  "pytorch_analytic_vs_autograd_max_error": 2.980232238769531e-07,
+  "synthetic_test_count": 5,
+  "onnxruntime_web_tested": false,
+  "onnx_checker_tested": false,
+  "real_dataset_tested": false,
+  "opencv_dnn_max_abs_error": [
+    1.430511474609375e-06,
+    0.000696718692779541
+  ],
+  "opencv_dnn_pass": true
+}

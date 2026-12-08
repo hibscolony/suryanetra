@@ -1,0 +1,70 @@
+{
+  "best_model": "EfficientNetB0",
+  "classes": [
+    "Cell",
+    "Cell-Multi",
+    "Cracking",
+    "Diode",
+    "Diode-Multi",
+    "Hot-Spot",
+    "Hot-Spot-Multi",
+    "No-Anomaly",
+    "Offline-Module",
+    "Shadowing",
+    "Soiling",
+    "Vegetation"
+  ],
+  "image_size": [
+    96,
+    160
+  ],
+  "preprocessing": {
+    "grayscale_to_rgb": true,
+    "resize": "aspect-preserving padded",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "confidence_threshold": 0.73,
+  "quick_mode": false,
+  "dataset": "RaptorMaps/InfraredSolarModules",
+  "source": "https://raw.githubusercontent.com/RaptorMaps/InfraredSolarModules/master/2020-02-14_InfraredSolarModules.zip",
+  "selection_metric": "validation macro-F1",
+  "input_shape": [
+    1,
+    3,
+    96,
+    160
+  ],
+  "input_name": "image",
+  "outputs": [
+    "probabilities",
+    "heatmaps"
+  ],
+  "output_shapes": {
+    "probabilities": [
+      1,
+      12
+    ],
+    "heatmaps": [
+      1,
+      12,
+      96,
+      160
+    ]
+  },
+  "explanation": "Analytical Grad-CAM from features[-1]; select heatmap channel of predicted class",
+  "heatmap_overlay_alpha": 0.42,
+  "heatmap_colormap": "jet",
+  "input_dtype": "float32",
+  "resize_interpolation": "bilinear",
+  "padding": "mean intensity of resized grayscale image, floor integer; centered",
+  "normalization": "(pixel/255 - mean)/std; NCHW RGB replicated grayscale"
+}
